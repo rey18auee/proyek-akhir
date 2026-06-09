@@ -1,0 +1,204 @@
+/* Pengaturan Dasar Modern */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    scroll-behavior: smooth; /* Efek scroll halus saat klik tombol */
+}
+
+body {
+    background-color: #f0f4f1;
+    color: #2d3748;
+}
+
+/* Header Keren dengan Gradasi Warna */
+header {
+    background: linear-gradient(135deg, #1b5e20 0%, #4caf50 100%);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.header-content h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.header-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* Tombol Header Beranimasi */
+.btn-header {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #fff;
+    color: #1b5e20;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-header:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    background-color: #e8f5e9;
+}
+
+/* Konten & Grid System */
+.container {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: #1b5e20;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    position: relative;
+}
+
+/* Mengubah layout menjadi Grid berjejer */
+.grid-edukasi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* Desain Kartu dengan Efek Hover (Mengambang) */
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border-top: 4px solid #4caf50;
+}
+
+.card:hover {
+    transform: translateY(-8px); /* Efek terangkat */
+    box-shadow: 0 12px 20px rgba(0,0,0,0.12); /* Efek bayangan membesar */
+}
+
+.icon-box {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #1b5e20;
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+}
+
+.card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Desain Bagian Kalkulator */
+.kalkulator-section {
+    background-color: #e8f5e9;
+    padding: 60px 20px;
+}
+
+.kalkulator-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.kalkulator-box h2 {
+    color: #1b5e20;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.kalkulator-box p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #4caf50;
+    outline: none;
+}
+
+.btn-hitung {
+    width: 100%;
+    padding: 14px;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-hitung:hover {
+    background-color: #1b5e20;
+}
+
+/* Box Hasil Kalkulator */
+.hasil-box {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-left: 6px solid #ccc;
+    border-radius: 6px;
+    animation: fadeIn 0.5s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #1a202c;
+    color: #a0aec0;
+    font-size: 0.9rem;
+}

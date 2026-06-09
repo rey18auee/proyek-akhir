@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peduli Perubahan Iklim</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Selamatkan Bumi Kita</h1>
+            <p>Pahami Perubahan Iklim & Mulai Beraksi Hari Ini</p>
+            <a href="#kalkulator" class="btn-header">Hitung Jejak Karbonmu</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Informasi Penting</h2>
+        
+        <div class="grid-edukasi">
+            <section class="card">
+                <div class="icon-box">🌍</div>
+                <h3>1. Apa itu Perubahan Iklim?</h3>
+                <p>Perubahan pola cuaca jangka panjang di bumi. Saat ini bumi sedang mengalami pemanasan global drastis akibat aktivitas manusia sejak era industri.</p>
+            </section>
+
+            <section class="card">
+                <div class="icon-box">⚠️</div>
+                <h3>2. Seberapa Serius?</h3>
+                <p>Sangat serius! Membawa dampak nyata seperti cuaca ekstrem, mencairnya es kutub, krisis air bersih, hingga ancaman gagal panen masal.</p>
+            </section>
+
+            <section class="card">
+                <div class="icon-box">🔥</div>
+                <h3>3. Apa Pemicunya?</h3>
+                <p>Efek rumah kaca yang berlebihan dari polusi bahan bakar fosil (kendaraan & pabrik), penebangan hutan, serta limbah industri.</p>
+            </section>
+
+            <section class="card">
+                <div class="icon-box">🌱</div>
+                <h3>4. Cara Menghambatnya?</h3>
+                <p>Mulai dari diri sendiri: hemat listrik, kurangi plastik sekali pakai, gunakan transportasi umum, dan stop membuang-buang makanan.</p>
+            </section>
+        </div>
+    </main>
+
+    <section id="kalkulator" class="kalkulator-section">
+        <div class="kalkulator-box">
+            <h2>Kalkulator Emisi Karbon Harian</h2>
+            <p>Cek seberapa besar perkiraan kontribusi polusimu hari ini!</p>
+            
+            <div class="input-group">
+                <label for="listrik">Penggunaan Listrik Rumah (kWh per hari):</label>
+                <input type="number" id="listrik" placeholder="Contoh: 10" min="0">
+            </div>
+
+            <div class="input-group">
+                <label for="motor">Jarak Tempuh Motor/Mobil (km per hari):</label>
+                <input type="number" id="motor" placeholder="Contoh: 15" min="0">
+            </div>
+
+            <button onclick="hitungKarbon()" class="btn-hitung">Hitung Total Emisi</button>
+
+            <div id="hasil" class="hasil-box hidden">
+                <h3>Hasil Evaluasi:</h3>
+                <p id="teks-hasil"></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Aksi Pemuda Peduli Iklim. Dibuat dengan VS Code & Python Flask.</p>
+    </footer>
+
+    <script>
+        function hitungKarbon() {
+            const listrik = parseFloat(document.getElementById('listrik').value) || 0;
+            const motor = parseFloat(document.getElementById('motor').value) || 0;
+
+            // Rumus sederhana emisi CO2 (kg)
+            const emisiListrik = listrik * 0.85; 
+            const emisiKendaraan = motor * 0.20;
+            const totalEmisi = (emisiListrik + emisiKendaraan).toFixed(2);
+
+            const hasilBox = document.getElementById('hasil');
+            const teksHasil = document.getElementById('teks-hasil');
+
+            hasilBox.classList.remove('hidden');
+
+            if (totalEmisi < 5) {
+                teksHasil.innerHTML = `Gokil! Emisi kamu hanya <strong>${totalEmisi} kg CO₂</strong>/hari. Gaya hidupmu sangat ramah lingkungan! 🌳`;
+                hasilBox.style.borderColor = "#2e7d32";
+            } else if (totalEmisi <= 15) {
+                teksHasil.innerHTML = `Emisi kamu sebesar <strong>${totalEmisi} kg CO₂</strong>/hari. Masih dalam batas wajar, tapi yuk kurangi lagi biar bumi makin adem! ☀️`;
+                hasilBox.style.borderColor = "#f57c00";
+            } else {
+                teksHasil.innerHTML = `Waduh! Emisi kamu mencapai <strong>${totalEmisi} kg CO₂</strong>/hari. Sudah termasuk tinggi. Yuk mulai hemat listrik dan kurangi kendaraan pribadi! 🚗💨`;
+                hasilBox.style.borderColor = "#d32f2f";
+            }
+        }
+    </script>
+
+</body>
+</html>
